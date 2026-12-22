@@ -1,0 +1,5 @@
+# Build results (build.ps1): the program as installed, and the installer (attached to the GitHub release)
+/release/
+/dist/
+# Per-PC build settings
+/build.local.ps1

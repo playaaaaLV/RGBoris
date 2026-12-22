@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Showreel</title>
+<style>
+  html, body { margin: 0; width: 100vw; height: 100vh; overflow: hidden; background: #000; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<!-- A show on the six-zone layout of rig.js (the zones and their cells are described there); the show is in rig-shows.js. -->
+<canvas></canvas>
+<script>
+  // The engine and the shows, read afresh on every load (an older copy could be kept by the browser).
+  for (const f of ['rig.js', 'rig-shows.js']) document.write('<script src="' + f + '?v=' + Date.now() + '"><\/script>');
+</script>
+<script>RIG.reel(['vortex', 'heartbeat', 'matrix', 'inferno', 'reactor', 'club', 'tesla', 'siren'], 40, 3);</script>
+</body>
+</html>

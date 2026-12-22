@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RGBoris</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="sidebar">
+  <div class="side-head">
+    <span class="key">Presets</span>
+    <span id="presetCount" class="count"></span>
+  </div>
+  <div id="presetList" class="preset-list"></div>
+  <div class="side-foot">
+    <button id="newPresetBtn" class="primary wide" title="Save the current map and frames under a new name">
+      <svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      New preset
+    </button>
+    <button id="deletePresetBtn" class="icon" title="Delete preset">
+      <svg viewBox="0 0 16 16"><path d="M2.75 4.5h10.5M6.25 4.5V2.75h3.5V4.5M4.25 4.5l.6 8.75h6.3l.6-8.75M6.75 7v3.75M9.25 7v3.75" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</aside>
+
+<main id="main">
+  <div class="title-row">
+    <h1 id="presetName">—</h1>
+    <span id="dirtyMark" title="Unsaved changes"></span>
+    <div class="spacer"></div>
+    <button id="undoBtn" class="icon ghost" title="Undo (Ctrl+Z)" disabled>
+      <svg viewBox="0 0 16 16"><path d="M5.25 3.75 2.5 6.5l2.75 2.75M2.75 6.5h6.75a3.75 3.75 0 0 1 0 7.5H7.5" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button id="redoBtn" class="icon ghost" title="Redo (Ctrl+Shift+Z, Ctrl+Y)" disabled>
+      <svg viewBox="0 0 16 16"><path d="M10.75 3.75 13.5 6.5l-2.75 2.75M13.25 6.5H6.5a3.75 3.75 0 0 0 0 7.5h2" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button id="saveBtn" title="Save preset (Ctrl+S)">
+      <svg viewBox="0 0 16 16"><path d="M3 2.75h8l2.25 2.25v8.25h-10.5z M5.5 2.75v3h5v-3 M5 13.25v-4h6v4" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>
+      Save
+    </button>
+  </div>
+
+  <div class="meta-row">
+    <div class="tabs" role="tablist">
+      <button id="tabZones" class="tab on" role="tab" data-tab="zones" title="Zones (Ctrl+1)">Zones</button>
+      <button id="tabMap" class="tab" role="tab" data-tab="map" title="Map (Ctrl+2)">Map</button>
+    </div>
+    <div class="spacer"></div>
+    <span class="key">Map file</span>
+    <button id="mapName" class="mapname"><span class="text">—</span><svg viewBox="0 0 16 16"><path d="M4.5 6.25 8 9.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <span class="fps"><span class="key">FPS</span><span id="fps" class="val">0</span></span>
+  </div>
+
+  <div id="content" class="side">
+    <section id="stageWrap">
+      <div id="stageBox">
+        <div class="glow"></div>
+        <div id="stage" tabindex="-1">
+          <canvas id="frame" width="640" height="400"></canvas>
+          <div id="empty" class="empty hidden"></div>
+          <div id="overlay"></div>
+          <div id="paint"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Beside or under the map, whichever leaves it larger: the devices (Zones) or the map's settings (Map). -->
+    <aside id="dock">
+      <div id="devicesPane" class="pane">
+        <span class="key">Devices</span>
+        <div id="modules"></div>
+      </div>
+      <div id="mapPane" class="pane">
+        <div id="speedBox" class="speed">
+          <div class="speed-head">
+            <span class="key">Speed</span>
+            <span id="speedVal" class="val">1×</span>
+          </div>
+          <div class="speed-track">
+            <input id="speed" type="range" min="-2" max="2" step="0.01" value="0" title="Speed (double-click: 1×)">
+            <div class="scale"><span>¼×</span><span>1×</span><span>4×</span></div>
+          </div>
+        </div>
+        <div id="brightBox" class="speed">
+          <div class="speed-head">
+            <span class="key">Brightness</span>
+            <span id="brightVal" class="val">100%</span>
+          </div>
+          <div class="speed-track">
+            <input id="bright" type="range" min="0" max="100" step="1" value="100" title="Brightness of all LEDs, every preset (double-click: 100%)">
+            <div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+          </div>
+        </div>
+        <button id="brushBtn" class="brush-btn" title="Brush (B) · right-click: brush colour" aria-pressed="false">
+          <svg viewBox="0 0 16 16"><path d="M13.6 2.4c-.6-.6-1.5-.5-2.1.1L6.6 8.2l1.2 1.2 5.7-4.9c.6-.6.7-1.5.1-2.1zM5.7 9.1c-1.3 0-2.2 1-2.2 2.2 0 .9-.5 1.6-1.3 1.9 2.4.9 5 .1 5-2.2 0-.4-.1-.7-.3-1z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>
+          Brush
+          <span class="well"></span>
+        </button>
+        <button id="resetMapBtn" class="ghost" title="Speed 1× and the map's own colours">Reset</button>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<div id="modal" class="modal hidden">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="modalTitle" class="dialog-title"></div>
+    <div id="modalText" class="dialog-text"></div>
+    <input id="modalInput" type="text" spellcheck="false" maxlength="80">
+    <div class="dialog-buttons">
+      <button id="modalCancel" class="ghost">Cancel</button>
+      <button id="modalOk" class="primary">OK</button>
+    </div>
+  </div>
+</div>
+
+<div id="picker" class="picker hidden" role="dialog" aria-label="Colour">
+  <div id="pickSv" class="pick-sv" tabindex="0" role="slider" aria-label="Saturation and brightness"><span class="pick-dot"></span></div>
+  <div class="pick-row">
+    <button id="pickEye" class="icon ghost" title="Pick a colour from the screen">
+      <svg viewBox="0 0 16 16"><path d="M10.4 2.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7l-1.6 1.6.6.6-1 1-4.6-4.6 1-1 .6.6zM7.9 5.3 3.4 9.8 3 12.1l-1 1 .9.9 1-1 2.3-.4 4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+    </button>
+    <span id="pickCur" class="pick-cur"></span>
+    <input id="pickHue" class="hue" type="range" min="0" max="359" step="1" value="0" aria-label="Hue">
+  </div>
+  <div class="pick-fields">
+    <div id="pickInputs" class="pick-inputs"></div>
+    <button id="pickMode" class="icon ghost" title="RGB, HSL or Hex">
+      <svg viewBox="0 0 16 16"><path d="M5 6.5 8 3.5l3 3M5 9.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<div id="angle" class="angle hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
