@@ -4,6 +4,12 @@ PC lighting driven by an HTML map: RGBoris renders the map (any HTML, CSS or can
 colour under each LED 30 times a second and sends the colours to the hardware. Each device has a frame on the map,
 which you move, resize and rotate right in the window. A map together with the layout of the frames is a preset.
 
+![Zones tab: device frames on the Rainbow map](docs/screenshots/zones.png)
+
+![Map tab: speed, brightness and colours of the Heartbeat map](docs/screenshots/map.png)
+
+The devices in the screenshots are virtual.
+
 ## Install
 
 RGBoris is made for 64-bit Windows 11. It uses the Microsoft Edge WebView2 Runtime, which Windows 11 includes.
