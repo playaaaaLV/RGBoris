@@ -8,8 +8,6 @@ which you move, resize and rotate right in the window. A map together with the l
 
 ![Map tab: speed, brightness and colours of the Heartbeat map](docs/screenshots/map.png)
 
-The devices in the screenshots are virtual.
-
 ## Install
 
 RGBoris is made for 64-bit Windows 11. It uses the Microsoft Edge WebView2 Runtime, which Windows 11 includes.
